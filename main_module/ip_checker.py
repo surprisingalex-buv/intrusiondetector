@@ -2,7 +2,7 @@
 
 import json
 from typing import List, Dict, Any, Optional
-from log_parser import LogEntry
+from .log_parser import LogEntry
 
 
 class IPBinarySearchStore:
@@ -80,20 +80,20 @@ class IPChecker:
             if not isinstance(data, dict):
                 self.error_message = (
                     f"Threat feed '{filepath}' is missing a valid 'bot_ips' list. "
-                    "Run generate_bot_ips.py to recreate it."
+                    "Run prerequisites/generate_bot_ips.py to recreate it."
                 )
                 return []
             bot_ips = data["bot_ips"]
             if not isinstance(bot_ips, list):
                 self.error_message = (
                     f"Threat feed '{filepath}' is missing a valid 'bot_ips' list. "
-                    "Run generate_bot_ips.py to recreate it."
+                    "Run prerequisites/generate_bot_ips.py to recreate it."
                 )
                 return []
             if not bot_ips or not all(isinstance(ip, str) and ip for ip in bot_ips):
                 self.error_message = (
                     f"Threat feed '{filepath}' is empty or contains invalid entries. "
-                    "Run generate_bot_ips.py to recreate it."
+                    "Run prerequisites/generate_bot_ips.py to recreate it."
                 )
                 return []
             self.is_loaded = True
@@ -109,7 +109,7 @@ class IPChecker:
                 reason = f"could not be read ({exc})"
             self.error_message = (
                 f"Threat feed '{filepath}' {reason}. "
-                "Run generate_bot_ips.py to recreate it."
+                "Run prerequisites/generate_bot_ips.py to recreate it."
             )
             return []
 

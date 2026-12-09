@@ -3,10 +3,10 @@
 import time
 from typing import Any, Dict, List, Optional
 
-from ip_checker import IPChecker
-from log_parser import LogEntry, LogParser
-from rate_limiter import RateLimitFinder
-from warning_searcher import WarningSearcher
+from main_module.ip_checker import IPChecker
+from main_module.log_parser import LogEntry, LogParser
+from main_module.rate_limiter import RateLimitFinder
+from main_module.warning_searcher import WarningSearcher
 
 
 class Benchmarker:

@@ -24,8 +24,8 @@ Generate the two threat-feed files required by the audit, then start the
 program:
 
 ```sh
-python generate_bot_ips.py
-python generate_signatures.py
+python prerequisites/generate_bot_ips.py
+python prerequisites/generate_signatures.py
 python main.py
 ```
 

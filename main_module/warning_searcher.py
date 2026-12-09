@@ -2,7 +2,7 @@
 
 import json
 from typing import List, Dict, Any, Optional
-from log_parser import LogEntry
+from .log_parser import LogEntry
 
 
 class TrieNode:
@@ -71,14 +71,14 @@ class WarningSearcher:
             if not isinstance(data, dict):
                 self.error_message = (
                     f"Signature feed '{filepath}' is missing a valid 'signatures' list. "
-                    "Run generate_signatures.py to recreate it."
+                    "Run prerequisites/generate_signatures.py to recreate it."
                 )
                 return 0
             signatures = data["signatures"]
             if not isinstance(signatures, list):
                 self.error_message = (
                     f"Signature feed '{filepath}' is missing a valid 'signatures' list. "
-                    "Run generate_signatures.py to recreate it."
+                    "Run prerequisites/generate_signatures.py to recreate it."
                 )
                 return 0
             if not signatures or not all(
@@ -86,7 +86,7 @@ class WarningSearcher:
             ):
                 self.error_message = (
                     f"Signature feed '{filepath}' is empty or contains invalid entries. "
-                    "Run generate_signatures.py to recreate it."
+                    "Run prerequisites/generate_signatures.py to recreate it."
                 )
                 return 0
             for signature in signatures:
@@ -105,7 +105,7 @@ class WarningSearcher:
                 reason = f"could not be read ({exc})"
             self.error_message = (
                 f"Signature feed '{filepath}' {reason}. "
-                "Run generate_signatures.py to recreate it."
+                "Run prerequisites/generate_signatures.py to recreate it."
             )
             return 0
 

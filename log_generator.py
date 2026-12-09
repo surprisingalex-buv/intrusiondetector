@@ -32,7 +32,7 @@ def create_sample_log_file(
         status = random.choice(normal_statuses)
         lines.append(f'{ip} - - [{ts}] "GET {ep} HTTP/1.1" {status}\n')
 
-    # 2. Randomly inject known bot IP traffic (matches fixed IPs in generate_bot_ips.py)
+    # 2. Randomly inject known bot IP traffic (matches fixed IPs in the prerequisite feed).
     known_bot_ips = [
         "198.51.100.45",
         "198.51.100.99",

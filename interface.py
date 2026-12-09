@@ -4,7 +4,7 @@ import json
 import os
 from datetime import datetime, timezone
 from typing import List, Dict, Any
-from log_parser import LogEntry
+from main_module.log_parser import LogEntry
 
 
 class CLIInterface:

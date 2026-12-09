@@ -2,7 +2,7 @@
 
 from collections import deque
 from typing import Dict, Deque, List, Optional, Set, Any
-from log_parser import LogEntry
+from .log_parser import LogEntry
 
 
 class RateLimitFinder:

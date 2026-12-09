@@ -2,12 +2,12 @@
 
 import time
 from log_generator import create_sample_log_file
-from log_parser import LogParser
 from interface import CLIInterface
-from ip_checker import IPChecker
-from warning_searcher import WarningSearcher
-from rate_limiter import RateLimitFinder
 from benchmarker import Benchmarker
+from main_module.log_parser import LogParser
+from main_module.ip_checker import IPChecker
+from main_module.warning_searcher import WarningSearcher
+from main_module.rate_limiter import RateLimitFinder
 
 
 def main():
