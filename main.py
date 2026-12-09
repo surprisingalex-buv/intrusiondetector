@@ -10,6 +10,29 @@ from benchmarker import Benchmarker
 
 def main():
     test_file = "sample_access.log"
+    ui = CLIInterface()
+    parser = LogParser()
+    ip_checker = IPChecker(bot_ip_file="bot_ips.json")
+    warning_searcher = WarningSearcher(signature_file="signatures.json")
+
+    ui.display_header(test_file)
+    if not ip_checker.is_loaded or not warning_searcher.is_loaded:
+        if not ip_checker.is_loaded:
+            ui.display_warning(
+                "Bot IP feed unavailable",
+                ip_checker.error_message or "The bot IP feed could not be loaded."
+            )
+        if not warning_searcher.is_loaded:
+            ui.display_warning(
+                "Signature feed unavailable",
+                warning_searcher.error_message or "The signature feed could not be loaded."
+            )
+        ui.display_warning(
+            "Audit stopped",
+            "Required threat feeds are unavailable. No log analysis or audit report was generated."
+        )
+        return
+
     create_sample_log_file(
         filepath=test_file,
         num_records=10000,
@@ -18,10 +41,6 @@ def main():
         brute_force_bursts_range=(1, 2)
     )
 
-    ui = CLIInterface()
-    parser = LogParser()
-    ip_checker = IPChecker(bot_ip_file="bot_ips.json")
-    warning_searcher = WarningSearcher(signature_file="signatures.json")
     rate_limiter = RateLimitFinder(max_failures=5, window_seconds=60)
     benchmarker = Benchmarker(
         parser=parser,
@@ -29,18 +48,6 @@ def main():
         warning_searcher=warning_searcher,
         rate_limiter=rate_limiter
     )
-
-    ui.display_header(test_file)
-    if not ip_checker.is_loaded:
-        ui.display_warning(
-            "Bot IP feed unavailable",
-            ip_checker.error_message or "The bot IP feed could not be loaded."
-        )
-    if not warning_searcher.is_loaded:
-        ui.display_warning(
-            "Signature feed unavailable",
-            warning_searcher.error_message or "The signature feed could not be loaded."
-        )
 
     pipeline_start = time.perf_counter()
 

@@ -7,15 +7,7 @@
   <component name="ChangeListManager">
     <list default="true" id="116f86c7-c950-4cbf-a8f1-8e7657f30224" name="Changes" comment="added missing features">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/audit_report.json" beforeDir="false" afterPath="$PROJECT_DIR$/audit_report.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/benchmarker.py" beforeDir="false" afterPath="$PROJECT_DIR$/benchmarker.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bot_ips.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ip_checker.py" beforeDir="false" afterPath="$PROJECT_DIR$/ip_checker.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sample_access.log" beforeDir="false" afterPath="$PROJECT_DIR$/sample_access.log" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/signatures.json" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/warning_searcher.py" beforeDir="false" afterPath="$PROJECT_DIR$/warning_searcher.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -39,23 +31,23 @@
 }]]></component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000539017290513" />
-      <entry key="MS500" value="1.1842862378373087" />
-      <entry key="S2" value="2.6939319759960743" />
-      <entry key="S5" value="4.477420717618684" />
-      <entry key="S10" value="6.33622757901518" />
-      <entry key="S30" value="10.883034280791398" />
-      <entry key="S60" value="16.563015103371946" />
-      <entry key="M2" value="24.67912725989866" />
-      <entry key="M5" value="34.458424896880935" />
-      <entry key="M10" value="39.30815534667517" />
-      <entry key="M15" value="41.669814964666564" />
-      <entry key="M30" value="47.12106975025733" />
-      <entry key="H1" value="54.54322546774666" />
-      <entry key="H2" value="61.366112215580294" />
-      <entry key="H4" value="66.08711112767529" />
-      <entry key="D1" value="70.91906973156799" />
-      <entry key="W1" value="71.8430580311291" />
+      <entry key="MS100" value="1.0007630056834187" />
+      <entry key="MS500" value="1.4078406055053918" />
+      <entry key="S2" value="3.940567277203078" />
+      <entry key="S5" value="8.008911484475231" />
+      <entry key="S10" value="12.786544024365371" />
+      <entry key="S30" value="20.249407378343005" />
+      <entry key="S60" value="23.279297027891428" />
+      <entry key="M2" value="25.811682389646545" />
+      <entry key="M5" value="34.84978083189663" />
+      <entry key="M10" value="46.29885234804741" />
+      <entry key="M15" value="53.025123397610315" />
+      <entry key="M30" value="64.29755995347949" />
+      <entry key="H1" value="75.54648307619445" />
+      <entry key="H2" value="84.90109158895616" />
+      <entry key="H4" value="91.19607963101944" />
+      <entry key="D1" value="97.577035370623" />
+      <entry key="W1" value="98.79346383201262" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -77,23 +69,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.952690063509985" />
-      <entry key="MS500" value="1.1732952522215003" />
-      <entry key="S2" value="2.6881764875676026" />
-      <entry key="S5" value="4.473622753133933" />
-      <entry key="S10" value="6.333537280748092" />
-      <entry key="S30" value="10.881502703928025" />
-      <entry key="S60" value="16.56186998977368" />
-      <entry key="M2" value="24.678288093844202" />
-      <entry key="M5" value="34.457961494133684" />
-      <entry key="M10" value="39.30789182624707" />
-      <entry key="M15" value="41.669627973149204" />
-      <entry key="M30" value="47.120959778202405" />
-      <entry key="H1" value="54.543157201186254" />
-      <entry key="H2" value="61.366071498031026" />
-      <entry key="H4" value="66.08708840669621" />
-      <entry key="D1" value="70.91906553275456" />
-      <entry key="W1" value="71.84305741991538" />
+      <entry key="MS100" value="0.9666583653708704" />
+      <entry key="MS500" value="1.3972246318708086" />
+      <entry key="S2" value="3.9326457517933657" />
+      <entry key="S5" value="8.00243872970888" />
+      <entry key="S10" value="12.781383168961122" />
+      <entry key="S30" value="20.246677178631817" />
+      <entry key="S60" value="23.27772569180755" />
+      <entry key="M2" value="25.810810446377044" />
+      <entry key="M5" value="34.84931038722122" />
+      <entry key="M10" value="46.298540494183904" />
+      <entry key="M15" value="53.02488494415257" />
+      <entry key="M30" value="64.29741205713154" />
+      <entry key="H1" value="75.5463918859415" />
+      <entry key="H2" value="84.9010379565275" />
+      <entry key="H4" value="91.19604995379581" />
+      <entry key="D1" value="97.57702992446518" />
+      <entry key="W1" value="98.79346304013997" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -140,7 +132,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796774355676</updated>
       <workItem from="1796774356730" duration="629000" />
-      <workItem from="1796776155526" duration="5981000" />
+      <workItem from="1796776155526" duration="7446000" />
     </task>
     <task id="LOCAL-00001" summary="actual commit">
       <option name="closed" value="true" />
@@ -166,7 +158,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796783531526</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00004" summary="added missing features">
+      <option name="closed" value="true" />
+      <created>1796784283184</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1796784283184</updated>
+    </task>
+    <task id="LOCAL-00005" summary="added missing features">
+      <option name="closed" value="true" />
+      <created>1796784441783</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1796784441783</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -192,6 +200,6 @@
     <option name="LAST_COMMIT_MESSAGE" value="added missing features" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/intrusiondetector$main.coverage" NAME="main Coverage Results" MODIFIED="1796784036322" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/intrusiondetector$main.coverage" NAME="main Coverage Results" MODIFIED="1796785602623" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
