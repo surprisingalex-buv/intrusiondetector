@@ -1,3 +1,5 @@
+"""Entrypoint for generating sample traffic and running the intrusion audit."""
+
 import time
 from log_generator import create_sample_log_file
 from log_parser import LogParser
@@ -9,13 +11,18 @@ from benchmarker import Benchmarker
 
 
 def main():
+    """Run log parsing, threat scans, benchmarks, and final report generation."""
     test_file = "sample_access.log"
+
+    # Initialize the interface, parser, and threat feeds used throughout the audit.
     ui = CLIInterface()
     parser = LogParser()
     ip_checker = IPChecker(bot_ip_file="bot_ips.json")
     warning_searcher = WarningSearcher(signature_file="signatures.json")
 
     ui.display_header(test_file)
+
+    # Stop before generating or processing logs if required threat data is unavailable.
     if not ip_checker.is_loaded or not warning_searcher.is_loaded:
         if not ip_checker.is_loaded:
             ui.display_warning(
@@ -33,6 +40,7 @@ def main():
         )
         return
 
+    # Generate synthetic input containing benign traffic and controlled attack examples.
     create_sample_log_file(
         filepath=test_file,
         num_records=10000,
@@ -41,6 +49,7 @@ def main():
         brute_force_bursts_range=(1, 2)
     )
 
+    # Configure the rate-limit detector and share pipeline components with the benchmarker.
     rate_limiter = RateLimitFinder(max_failures=5, window_seconds=60)
     benchmarker = Benchmarker(
         parser=parser,
@@ -51,15 +60,15 @@ def main():
 
     pipeline_start = time.perf_counter()
 
-    # 1. Load raw log lines
+    # 1. Read the generated file as raw lines before parsing.
     raw_lines = ui.load_log_file(test_file)
 
-    # 2. Extract fields & normalize URLs
+    # 2. Extract structured fields, normalize endpoints, and measure parsing time.
     t0 = time.perf_counter()
     parsed_logs, skipped_count = parser.parse_lines(raw_lines)
     parse_duration = time.perf_counter() - t0
 
-    # 3. Chronologically sort logs (Merge Sort)
+    # 3. Sort by timestamp so time-window scans process events in chronological order.
     t1 = time.perf_counter()
     sorted_logs = parser.merge_sort_logs(parsed_logs)
     sort_duration = time.perf_counter() - t1
@@ -72,7 +81,7 @@ def main():
         sort_time=sort_duration
     )
 
-    # 4. Run Threat Scans (Stages 2, 3, and 4)
+    # 4. Run each threat detector independently and capture its elapsed time.
     t2 = time.perf_counter()
     bot_alerts = ip_checker.scan_logs(sorted_logs)
     bot_duration = time.perf_counter() - t2
@@ -96,11 +105,11 @@ def main():
         signatures_loaded=warning_searcher.is_loaded
     )
 
-    # 5. Compare optimized stages with straightforward baselines
+    # 5. Compare optimized algorithms with simple baselines for the audit metrics.
     benchmark_results = benchmarker.benchmark(parsed_logs)
     ui.display_benchmark_report(benchmark_results)
 
-    # 6. Display Final Incident Report
+    # 6. Combine findings, display the incident summary, and persist the audit report.
     detected_alerts = bot_alerts + signature_alerts + rate_limit_alerts
     total_duration = time.perf_counter() - pipeline_start
     ui.display_alerts_summary(detected_alerts, total_duration)
@@ -119,4 +128,5 @@ def main():
 
 
 if __name__ == "__main__":
+    # Execute the pipeline only when launched as a script.
     main()
