@@ -1,3 +1,5 @@
+"""Generate a JSON file containing the demo's known-bot IP threat feed."""
+
 import json
 import random
 
@@ -31,6 +33,7 @@ def build_bot_ip_list(output_file: str = "bot_ips.json", total_ips: int = 5000) 
         octet4 = random.randint(1, 254)
         known_bot_ips.add(f"{prefix}.{octet3}.{octet4}")
 
+    # Sort the set for deterministic file output and include its actual item count.
     sorted_ips = sorted(known_bot_ips)
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump({"count": len(sorted_ips), "bot_ips": sorted_ips}, f, indent=2)
@@ -39,5 +42,6 @@ def build_bot_ip_list(output_file: str = "bot_ips.json", total_ips: int = 5000) 
 
 
 if __name__ == "__main__":
+    # Allow this feed to be regenerated directly from the command line.
     count = build_bot_ip_list(total_ips=5000)
     print(f"Generated {count} malicious bot IPs in bot_ips.json")

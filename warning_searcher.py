@@ -1,3 +1,5 @@
+"""Signature-feed loading and trie-based detection of suspicious URL payloads."""
+
 import json
 from typing import List, Dict, Any, Optional
 from log_parser import LogEntry
@@ -33,6 +35,7 @@ class SignatureTrie:
         Scans normalized URL text for any embedded signature in the Trie.
         Returns the first matched signature string, or None if clean.
         """
+        # Start a trie walk at every payload position to find embedded patterns.
         n = len(text)
         for start_idx in range(n):
             node = self.root
@@ -61,6 +64,7 @@ class WarningSearcher:
         self.pattern_count = self._load_signatures(signature_file)
 
     def _load_signatures(self, filepath: str) -> int:
+        """Load validated signatures and insert them into the search trie."""
         try:
             with open(filepath, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -121,6 +125,7 @@ class WarningSearcher:
 
     def scan_logs(self, sorted_entries: List[LogEntry]) -> List[Dict[str, Any]]:
         """Scans all parsed log entries and returns triggered signature alerts."""
+        # Evaluate normalized endpoints and retain findings in input order.
         alerts: List[Dict[str, Any]] = []
         for entry in sorted_entries:
             alert = self.check_entry(entry)

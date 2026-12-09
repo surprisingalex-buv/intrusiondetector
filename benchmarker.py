@@ -1,3 +1,5 @@
+"""Timing comparisons between optimized detection algorithms and simple baselines."""
+
 import time
 from typing import Any, Dict, List, Optional
 
@@ -19,6 +21,7 @@ class Benchmarker:
         warning_searcher: WarningSearcher,
         rate_limiter: RateLimitFinder
     ):
+        """Keep references to pipeline components and their source feed data."""
         self.parser = parser
         self.ip_checker = ip_checker
         self.warning_searcher = warning_searcher
@@ -28,6 +31,7 @@ class Benchmarker:
 
     @staticmethod
     def _unavailable_metrics(note: str, record_count: int) -> Dict[str, Any]:
+        """Return the common result shape when an external threat feed is unavailable."""
         return {
             "dsa_time_seconds": None,
             "baseline_time_seconds": None,
@@ -39,6 +43,7 @@ class Benchmarker:
 
     @staticmethod
     def _speedup(baseline_time: float, dsa_time: float) -> Optional[float]:
+        """Calculate baseline-to-optimized speedup, or None for a zero duration."""
         if dsa_time == 0:
             return None
         return baseline_time / dsa_time
@@ -55,6 +60,7 @@ class Benchmarker:
                 entries[current], entries[earliest] = entries[earliest], entries[current]
 
     def _baseline_bot_scan(self, entries: List[LogEntry]) -> List[Dict[str, Any]]:
+        """Perform linear list membership checks as the bot-IP comparison baseline."""
         alerts: List[Dict[str, Any]] = []
         for entry in entries:
             if entry.ip in self.raw_bot_ip_list:
@@ -70,6 +76,7 @@ class Benchmarker:
         return alerts
 
     def _baseline_signature_scan(self, entries: List[LogEntry]) -> List[Dict[str, Any]]:
+        """Try each signature against each endpoint as a simple comparison baseline."""
         alerts: List[Dict[str, Any]] = []
         for entry in entries:
             for signature in self.signatures_list:
@@ -87,11 +94,13 @@ class Benchmarker:
         return alerts
 
     def _baseline_rate_limit_scan(self, entries: List[LogEntry]) -> List[Dict[str, Any]]:
+        """Recount recent failures by walking prior events instead of using per-IP deques."""
         alerts: List[Dict[str, Any]] = []
         past_events: List[LogEntry] = []
         monitored_statuses = self.rate_limiter.monitored_statuses
         window_seconds = self.rate_limiter.window_seconds
 
+        # The input is chronological, so scanning backward can stop at the window boundary.
         for entry in entries:
             if entry.status in monitored_statuses:
                 failures = 1
@@ -122,6 +131,7 @@ class Benchmarker:
         """Times each optimized stage and its naive baseline on the same records."""
         results: Dict[str, Any] = {}
         entry_count = len(parsed_entries)
+        # Limit the quadratic selection-sort sample so large demos remain responsive.
         sort_sample_size = (
             self.SORT_SAMPLE_LIMIT
             if entry_count > 2500
@@ -153,6 +163,7 @@ class Benchmarker:
             )
         }
 
+        # Detection comparisons use chronologically ordered copies for equivalent behavior.
         sorted_entries = self.parser.merge_sort_logs(parsed_entries)
 
         if self.ip_checker.is_loaded:
@@ -195,6 +206,7 @@ class Benchmarker:
                 entry_count
             )
 
+        # Use fresh limiter state so benchmark results do not depend on the live scan.
         benchmark_rate_limiter = RateLimitFinder(
             max_failures=self.rate_limiter.max_failures,
             window_seconds=self.rate_limiter.window_seconds,

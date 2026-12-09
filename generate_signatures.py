@@ -1,7 +1,10 @@
+"""Build the JSON signature feed used by the URL payload scanner."""
+
 import json
 
 
 def build_signature_repository(output_file: str = "signatures.json") -> int:
+    """Combine representative and generated attack patterns into a sorted feed."""
     # 1. Core high-confidence exploit signatures (lowercase & URL-decoded)
     core_signatures = [
         # SQL Injection (SQLi)
@@ -51,6 +54,7 @@ def build_signature_repository(output_file: str = "signatures.json") -> int:
         "test.cgi", "status.cgi", "admin.cgi", "setup.cgi"
     ]
 
+    # A set deduplicates overlaps between the hand-picked and generated patterns.
     patterns = set(core_signatures)
 
     for param in vuln_params:
@@ -66,6 +70,7 @@ def build_signature_repository(output_file: str = "signatures.json") -> int:
         for suffix in exploit_suffixes:
             patterns.add(f"{path}{suffix}")
 
+    # Stable ordering makes the generated feed easier to inspect and compare.
     sorted_patterns = sorted(patterns)
     with open(output_file, "w", encoding="utf-8") as f:
         json.dump({"count": len(sorted_patterns), "signatures": sorted_patterns}, f, indent=2)
@@ -74,5 +79,6 @@ def build_signature_repository(output_file: str = "signatures.json") -> int:
 
 
 if __name__ == "__main__":
+    # Allow the signature feed to be regenerated directly from the command line.
     total = build_signature_repository()
     print(f"Generated {total} malicious patterns in signatures.json")

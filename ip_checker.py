@@ -1,3 +1,5 @@
+"""Threat-feed loading and binary-search based source-IP detection."""
+
 import json
 from typing import List, Dict, Any, Optional
 from log_parser import LogEntry
@@ -71,6 +73,7 @@ class IPChecker:
         self.ip_store = IPBinarySearchStore(self.raw_bot_ip_list)
 
     def _load_bot_ips(self, filepath: str) -> List[str]:
+        """Load and validate the JSON threat feed, recording a usable error on failure."""
         try:
             with open(filepath, "r", encoding="utf-8") as f:
                 data = json.load(f)
@@ -123,6 +126,7 @@ class IPChecker:
 
     def scan_logs(self, sorted_entries: List[LogEntry]) -> List[Dict[str, Any]]:
         """Scans all parsed log entries in O(N log M) total time."""
+        # Preserve log order in the emitted alerts by scanning entries as supplied.
         alerts: List[Dict[str, Any]] = []
         for entry in sorted_entries:
             alert = self.check_entry(entry)

@@ -1,3 +1,5 @@
+"""Parsing, normalization, and chronological sorting for server access logs."""
+
 import re
 from dataclasses import dataclass
 from urllib.parse import unquote
@@ -64,6 +66,7 @@ class LogParser:
         Processes a list of raw strings into LogEntry objects.
         Returns (valid_entries, skipped_malformed_count).
         """
+        # Keep valid records and malformed-line counts separately for the audit report.
         valid_entries: List[LogEntry] = []
         skipped_count = 0
 
@@ -84,9 +87,11 @@ class LogParser:
         Sorts LogEntry records chronologically by timestamp in O(N log N) time.
         Guarantees ordered input for downstream sliding-window rate limiters.
         """
+        # A zero- or one-item list is already sorted and forms the recursion base case.
         if len(entries) <= 1:
             return entries
 
+        # Sort each half independently, then merge the ordered halves.
         mid = len(entries) // 2
         left_half = self.merge_sort_logs(entries[:mid])
         right_half = self.merge_sort_logs(entries[mid:])
@@ -96,6 +101,7 @@ class LogParser:
     def _merge(self, left: List[LogEntry], right: List[LogEntry]) -> List[LogEntry]:
         """Merges two chronologically sorted sublists in O(N) time."""
         merged: List[LogEntry] = []
+        # Compare the next unconsumed timestamp from each half and take the earlier one.
         i = 0
         j = 0
 

@@ -1,3 +1,5 @@
+"""Per-IP sliding-window detection for repeated failed HTTP requests."""
+
 from collections import deque
 from typing import Dict, Deque, List, Optional, Set, Any
 from log_parser import LogEntry
@@ -65,6 +67,7 @@ class RateLimitFinder:
         all triggered brute-force alerts.
         Time Complexity: O(N) total across N log entries.
         """
+        # The ordered input lets each IP's deque evict expired events from its front.
         alerts: List[Dict[str, Any]] = []
         for entry in sorted_entries:
             alert = self.check_entry(entry)

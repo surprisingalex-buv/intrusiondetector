@@ -1,3 +1,5 @@
+"""Generate synthetic access logs containing clean traffic and test attacks."""
+
 import random
 from typing import Tuple
 
@@ -13,11 +15,12 @@ def create_sample_log_file(
     Generates clean background traffic plus a controlled, randomized number of
     bot IP requests, signature intrusion attempts, and brute-force bursts.
     """
-    # Strictly benign internal/client IPs (198.51.100.45 removed so it only triggers as a bot)
+    # Separate benign traffic from the reserved demo IPs used to trigger detections.
     normal_ips = ["192.168.1.10", "10.0.0.5", "172.16.0.12", "192.168.1.25"]
     normal_endpoints = ["/index.html", "/about", "/contact", "/api/v1/status", "/products"]
     normal_statuses = [200, 200, 200, 304]
 
+    # Use one time range for all generated records; later shuffling tests sorting.
     lines = []
     base_time = 1697460000
 
@@ -79,6 +82,7 @@ def create_sample_log_file(
     lines.append("CORRUPTED_LOG_ENTRY_MISSING_FIELDS\n")
     lines.append('999.999.999.999 - - [bad_ts] "GET / HTTP/1.1" 200\n')
 
+    # Randomize input order so the parser's sorting stage is exercised.
     random.shuffle(lines)
     with open(filepath, "w", encoding="utf-8") as f:
         f.writelines(lines)

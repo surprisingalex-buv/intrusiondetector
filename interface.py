@@ -1,3 +1,5 @@
+"""Terminal and file-output helpers for the intrusion-detection audit."""
+
 import json
 import os
 from datetime import datetime, timezone
@@ -26,6 +28,7 @@ class CLIInterface:
         return dt.strftime("%Y-%m-%d %H:%M:%S UTC")
 
     def display_header(self, filepath: str) -> None:
+        """Print the audit title, input path, and start time."""
         print("\n" + "=" * 72)
         print("  INTRUSION DETECTOR - AUTOMATED SERVER LOG SECURITY AUDIT")
         print("=" * 72)
@@ -100,7 +103,7 @@ class CLIInterface:
 
         print(f"  STATUS: ATTENTION REQUIRED - {len(alerts)} Security Alert(s) Triggered\n")
 
-        # Friendly labels for non-technical readers
+        # Translate internal alert codes into labels that are clear to report readers.
         friendly_titles = {
             "BOT_IP_DETECTED": "BLACKLISTED BOT TRAFFIC",
             "INTRUSION_SIGNATURE": "CYBERATTACK PAYLOAD DETECTED",
@@ -128,6 +131,7 @@ class CLIInterface:
         print(f"  {'Stage':<22} {'DSA time':>14} {'Baseline time':>16} {'Speedup':>12}")
         print(f"  {'-' * 22} {'-' * 14} {'-' * 16} {'-' * 12}")
 
+        # Keep display labels separate from the stable keys used by the benchmark data.
         stage_names = {
             "sorting": "Chronological sorting",
             "bot_ip_search": "Bot IP search",
@@ -165,6 +169,7 @@ class CLIInterface:
         benchmark_results: Dict[str, Any]
     ) -> None:
         """Writes run metadata, benchmark timings, and timestamped alerts as JSON."""
+        # Copy inputs before adding presentation fields so callers' data stays unchanged.
         report_metadata = dict(summary_data)
         report_metadata["audit_timestamp_utc"] = datetime.now(timezone.utc).strftime(
             "%Y-%m-%d %H:%M:%S UTC"
@@ -176,6 +181,7 @@ class CLIInterface:
             report_alert["timestamp_utc"] = self._format_timestamp(alert["timestamp"])
             report_alerts.append(report_alert)
 
+        # Keep run metadata, performance results, and security findings in distinct sections.
         report = {
             "metadata": report_metadata,
             "benchmark_comparison": benchmark_results,
