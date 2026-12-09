@@ -1,0 +1,138 @@
+{
+  "metadata": {
+    "target_file": "sample_access.log",
+    "total_raw_lines": 10027,
+    "valid_parsed_logs": 10024,
+    "skipped_malformed_lines": 3,
+    "total_processing_time_seconds": 0.595151099958457,
+    "audit_timestamp_utc": "2026-12-09 02:31:21 UTC"
+  },
+  "benchmark_comparison": {
+    "sorting": {
+      "dsa_time_seconds": 0.0028186000417917967,
+      "baseline_time_seconds": 0.08061419997829944,
+      "speedup_factor": 28.60079428901613,
+      "records_tested": 2000,
+      "total_records": 10024,
+      "note": "Sorting comparison uses the first 2,000 records of 10,024; the quadratic baseline is capped to keep the demo responsive."
+    },
+    "bot_ip_search": {
+      "dsa_time_seconds": 0.019630599999800324,
+      "baseline_time_seconds": 0.29138399998191744,
+      "speedup_factor": 14.843356799327646,
+      "records_tested": 10024
+    },
+    "signature_search": {
+      "dsa_time_seconds": 0.017580199986696243,
+      "baseline_time_seconds": 0.09356890001799911,
+      "speedup_factor": 5.322402480563762,
+      "records_tested": 10024
+    },
+    "rate_limit": {
+      "dsa_time_seconds": 0.0008281000191345811,
+      "baseline_time_seconds": 0.00027980003505945206,
+      "speedup_factor": 0.337881932851374,
+      "records_tested": 10024
+    }
+  },
+  "detected_alerts": [
+    {
+      "type": "BOT_IP_DETECTED",
+      "ip": "198.51.100.45",
+      "timestamp": 1697461347,
+      "detail": "Suspicious bot IP matched threat feed (GET /api/v1/status)",
+      "timestamp_utc": "2023-10-16 13:02:27 UTC"
+    },
+    {
+      "type": "BOT_IP_DETECTED",
+      "ip": "198.51.100.99",
+      "timestamp": 1697461438,
+      "detail": "Suspicious bot IP matched threat feed (GET /products)",
+      "timestamp_utc": "2023-10-16 13:03:58 UTC"
+    },
+    {
+      "type": "BOT_IP_DETECTED",
+      "ip": "185.220.101.1",
+      "timestamp": 1697463412,
+      "detail": "Suspicious bot IP matched threat feed (GET /products)",
+      "timestamp_utc": "2023-10-16 13:36:52 UTC"
+    },
+    {
+      "type": "INTRUSION_SIGNATURE",
+      "ip": "198.51.100.155",
+      "timestamp": 1697460134,
+      "detail": "Exploit signature detected: '../' in /../../etc/passwd",
+      "timestamp_utc": "2023-10-16 12:42:14 UTC"
+    },
+    {
+      "type": "INTRUSION_SIGNATURE",
+      "ip": "198.51.100.130",
+      "timestamp": 1697460446,
+      "detail": "Exploit signature detected: '/cgi-bin/shell.php' in /cgi-bin/shell.php",
+      "timestamp_utc": "2023-10-16 12:47:26 UTC"
+    },
+    {
+      "type": "INTRUSION_SIGNATURE",
+      "ip": "198.51.100.165",
+      "timestamp": 1697460686,
+      "detail": "Exploit signature detected: '/.env' in /.env",
+      "timestamp_utc": "2023-10-16 12:51:26 UTC"
+    },
+    {
+      "type": "INTRUSION_SIGNATURE",
+      "ip": "198.51.100.172",
+      "timestamp": 1697461373,
+      "detail": "Exploit signature detected: 'union select' in /products?id=1 union select null",
+      "timestamp_utc": "2023-10-16 13:02:53 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.11",
+      "timestamp": 1697460425,
+      "detail": "Brute-force alert: Threshold exceeded (6 in 60s)",
+      "timestamp_utc": "2023-10-16 12:47:05 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.11",
+      "timestamp": 1697460429,
+      "detail": "Brute-force alert: Threshold exceeded (7 in 60s)",
+      "timestamp_utc": "2023-10-16 12:47:09 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.11",
+      "timestamp": 1697460433,
+      "detail": "Brute-force alert: Threshold exceeded (8 in 60s)",
+      "timestamp_utc": "2023-10-16 12:47:13 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.11",
+      "timestamp": 1697460437,
+      "detail": "Brute-force alert: Threshold exceeded (9 in 60s)",
+      "timestamp_utc": "2023-10-16 12:47:17 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.10",
+      "timestamp": 1697462975,
+      "detail": "Brute-force alert: Threshold exceeded (6 in 60s)",
+      "timestamp_utc": "2023-10-16 13:29:35 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.10",
+      "timestamp": 1697462979,
+      "detail": "Brute-force alert: Threshold exceeded (7 in 60s)",
+      "timestamp_utc": "2023-10-16 13:29:39 UTC"
+    },
+    {
+      "type": "BRUTE_FORCE",
+      "ip": "203.0.113.10",
+      "timestamp": 1697462983,
+      "detail": "Brute-force alert: Threshold exceeded (8 in 60s)",
+      "timestamp_utc": "2023-10-16 13:29:43 UTC"
+    }
+  ]
+}

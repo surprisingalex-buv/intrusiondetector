@@ -5,6 +5,7 @@ from interface import CLIInterface
 from ip_checker import IPChecker
 from warning_searcher import WarningSearcher
 from rate_limiter import RateLimitFinder
+from benchmarker import Benchmarker
 
 
 def main():
@@ -22,6 +23,12 @@ def main():
     ip_checker = IPChecker(bot_ip_file="bot_ips.json")
     warning_searcher = WarningSearcher(signature_file="signatures.json")
     rate_limiter = RateLimitFinder(max_failures=5, window_seconds=60)
+    benchmarker = Benchmarker(
+        parser=parser,
+        ip_checker=ip_checker,
+        warning_searcher=warning_searcher,
+        rate_limiter=rate_limiter
+    )
 
     ui.display_header(test_file)
 
@@ -70,10 +77,26 @@ def main():
         brute_time=rate_limit_duration
     )
 
-    # 5. Display Final Incident Report
+    # 5. Compare optimized stages with straightforward baselines
+    benchmark_results = benchmarker.benchmark(parsed_logs)
+    ui.display_benchmark_report(benchmark_results)
+
+    # 6. Display Final Incident Report
     detected_alerts = bot_alerts + signature_alerts + rate_limit_alerts
     total_duration = time.perf_counter() - pipeline_start
     ui.display_alerts_summary(detected_alerts, total_duration)
+    ui.save_audit_report(
+        filepath="audit_report.json",
+        summary_data={
+            "target_file": test_file,
+            "total_raw_lines": len(raw_lines),
+            "valid_parsed_logs": len(parsed_logs),
+            "skipped_malformed_lines": skipped_count,
+            "total_processing_time_seconds": total_duration
+        },
+        alerts=detected_alerts,
+        benchmark_results=benchmark_results
+    )
 
 
 if __name__ == "__main__":

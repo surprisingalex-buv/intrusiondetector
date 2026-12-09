@@ -1,3 +1,4 @@
+import json
 import os
 from datetime import datetime, timezone
 from typing import List, Dict, Any
@@ -104,3 +105,62 @@ class CLIInterface:
         print("=" * 72)
         print(f"  Audit Complete | Total Processing Time: {total_time:.4f} seconds")
         print("=" * 72 + "\n")
+
+    def display_benchmark_report(self, benchmark_results: Dict[str, Any]) -> None:
+        """Displays optimized-versus-baseline timings for each pipeline stage."""
+        print("STEP 4: DSA VS. BRUTE-FORCE BENCHMARK")
+        print("-" * 72)
+        print(f"  {'Stage':<22} {'DSA time':>14} {'Baseline time':>16} {'Speedup':>12}")
+        print(f"  {'-' * 22} {'-' * 14} {'-' * 16} {'-' * 12}")
+
+        stage_names = {
+            "sorting": "Chronological sorting",
+            "bot_ip_search": "Bot IP search",
+            "signature_search": "Signature search",
+            "rate_limit": "Rate-limit scan"
+        }
+        for key, label in stage_names.items():
+            metrics = benchmark_results[key]
+            speedup = metrics["speedup_factor"]
+            speedup_text = f"{speedup:.2f}x" if speedup is not None else "N/A"
+            print(
+                f"  {label:<22} "
+                f"{metrics['dsa_time_seconds']:>11.4f}s "
+                f"{metrics['baseline_time_seconds']:>13.4f}s "
+                f"{speedup_text:>11}"
+            )
+            note = metrics.get("note")
+            if note:
+                print(f"    Note: {note}")
+        print()
+
+    def save_audit_report(
+        self,
+        filepath: str,
+        summary_data: Dict[str, Any],
+        alerts: List[Dict[str, Any]],
+        benchmark_results: Dict[str, Any]
+    ) -> None:
+        """Writes run metadata, benchmark timings, and timestamped alerts as JSON."""
+        report_metadata = dict(summary_data)
+        report_metadata["audit_timestamp_utc"] = datetime.now(timezone.utc).strftime(
+            "%Y-%m-%d %H:%M:%S UTC"
+        )
+
+        report_alerts = []
+        for alert in alerts:
+            report_alert = dict(alert)
+            report_alert["timestamp_utc"] = self._format_timestamp(alert["timestamp"])
+            report_alerts.append(report_alert)
+
+        report = {
+            "metadata": report_metadata,
+            "benchmark_comparison": benchmark_results,
+            "detected_alerts": report_alerts
+        }
+
+        with open(filepath, "w", encoding="utf-8") as file:
+            json.dump(report, file, indent=2)
+            file.write("\n")
+
+        print(f"  Audit report saved to: {os.path.abspath(filepath)}")

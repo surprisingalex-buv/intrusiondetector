@@ -1,34 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AirCodeReview"><![CDATA[{}]]></component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="ALL" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="116f86c7-c950-4cbf-a8f1-8e7657f30224" name="Changes" comment="actual commit" />
+    <list default="true" id="116f86c7-c950-4cbf-a8f1-8e7657f30224" name="Changes" comment="actual commit">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/interface.py" beforeDir="false" afterPath="$PROJECT_DIR$/interface.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sample_access.log" beforeDir="false" afterPath="$PROJECT_DIR$/sample_access.log" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "surprisingalex-buv"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;surprisingalex-buv&quot;
   }
-}]]></component>
+}</component>
   <component name="GithubPullRequestsUISettings"><![CDATA[{
   "selectedUrlAndAccountId": {
     "url": "https://github.com/surprisingalex-buv/intrusiondetector.git",
-    "accountId": "c6f19987-3a16-477f-b831-de2f42ac8917"
+    "accountId": "8be64e53-accc-44a9-88ed-330053d393de"
   }
 }]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 6,
-  "fromUser": false
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0248697806434484" />
+      <entry key="MS500" value="1.7388609096735523" />
+      <entry key="S2" value="4.108943071219059" />
+      <entry key="S5" value="7.959199026738211" />
+      <entry key="S10" value="12.034528726848555" />
+      <entry key="S30" value="17.55345435734559" />
+      <entry key="S60" value="19.587784153193248" />
+      <entry key="M2" value="20.745788717887265" />
+      <entry key="M5" value="21.76822717038899" />
+      <entry key="M10" value="22.93245058695657" />
+      <entry key="M15" value="23.74920980874899" />
+      <entry key="M30" value="25.013760239537426" />
+      <entry key="H1" value="25.89396562403689" />
+      <entry key="H2" value="26.415288572698763" />
+      <entry key="H4" value="26.699240920570112" />
+      <entry key="D1" value="26.94866325384753" />
+      <entry key="W1" value="26.992635962023797" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9831207925223195" />
+      <entry key="MS500" value="1.7243479786718359" />
+      <entry key="S2" value="4.100236451237931" />
+      <entry key="S5" value="7.952467267280496" />
+      <entry key="S10" value="12.029397563531674" />
+      <entry key="S30" value="17.55093008457841" />
+      <entry key="S60" value="19.586370440445656" />
+      <entry key="M2" value="20.745038115875605" />
+      <entry key="M5" value="21.76789808932697" />
+      <entry key="M10" value="22.932255400426186" />
+      <entry key="M15" value="23.749063840857854" />
+      <entry key="M30" value="25.013674608957796" />
+      <entry key="H1" value="25.893918338313256" />
+      <entry key="H2" value="26.415263597780964" />
+      <entry key="H4" value="26.699228069344432" />
+      <entry key="D1" value="26.948661058637384" />
+      <entry key="W1" value="26.9926356470779" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6,
+  &quot;fromUser&quot;: false
+}</component>
   <component name="ProjectId" id="3NDGiyh2HkMcY6rCUwAQqBdqedU" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -37,10 +104,12 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python.main.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
     "last_opened_file_path": "/Users/hi/Documents/projects/final_project",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -48,13 +117,14 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "preferences.lookFeel"
+    "settings.editor.selected.configurable": "com.intellij.air.settings.ai.providers"
   }
 }]]></component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-34611be1ca5a-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.206" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PY-263.8311.194" />
+        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
       </set>
     </attachedChunks>
   </component>
@@ -66,6 +136,7 @@
       <option name="presentableId" value="Default" />
       <updated>1796774355676</updated>
       <workItem from="1796774356730" duration="629000" />
+      <workItem from="1796776155526" duration="5202000" />
     </task>
     <task id="LOCAL-00001" summary="actual commit">
       <option name="closed" value="true" />
@@ -89,7 +160,21 @@
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
+    <ignored-roots>
+      <path value="$PROJECT_DIR$/.." />
+    </ignored-roots>
     <MESSAGE value="actual commit" />
     <option name="LAST_COMMIT_MESSAGE" value="actual commit" />
   </component>
