@@ -66,7 +66,7 @@ class IPChecker:
     32-bit integer encoding and Binary Search.
     """
 
-    def __init__(self, bot_ip_file: str = "bot_ips.json"):
+    def __init__(self, bot_ip_file: str = "storage/bot_ips.json"):
         self.is_loaded = False
         self.error_message: Optional[str] = None
         self.raw_bot_ip_list = self._load_bot_ips(bot_ip_file)

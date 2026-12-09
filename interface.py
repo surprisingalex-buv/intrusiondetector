@@ -168,12 +168,11 @@ class CLIInterface:
         alerts: List[Dict[str, Any]],
         benchmark_results: Dict[str, Any]
     ) -> None:
-        """Writes run metadata, benchmark timings, and timestamped alerts as JSON."""
+        """Write dated JSON and human-readable text versions of the audit report."""
         # Copy inputs before adding presentation fields so callers' data stays unchanged.
         report_metadata = dict(summary_data)
-        report_metadata["audit_timestamp_utc"] = datetime.now(timezone.utc).strftime(
-            "%Y-%m-%d %H:%M:%S UTC"
-        )
+        audit_timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
+        report_metadata["audit_timestamp_utc"] = audit_timestamp
 
         report_alerts = []
         for alert in alerts:
@@ -192,4 +191,51 @@ class CLIInterface:
             json.dump(report, file, indent=2)
             file.write("\n")
 
-        print(f"  Audit report saved to: {os.path.abspath(filepath)}")
+        text_filepath = os.path.splitext(filepath)[0] + ".txt"
+        text_lines = [
+            "INTRUSION DETECTOR - SECURITY AUDIT REPORT",
+            "=" * 48,
+            f"Audit date (UTC): {audit_timestamp}",
+            "",
+            "AUDIT SUMMARY",
+            "-" * 48
+        ]
+        for key, value in report_metadata.items():
+            text_lines.append(f"{key.replace('_', ' ').capitalize()}: {value}")
+
+        text_lines.extend(["", "BENCHMARK COMPARISON", "-" * 48])
+        for stage, metrics in benchmark_results.items():
+            dsa_time = metrics.get("dsa_time_seconds")
+            baseline_time = metrics.get("baseline_time_seconds")
+            speedup = metrics.get("speedup_factor")
+            dsa_text = f"{dsa_time:.6f} seconds" if dsa_time is not None else "N/A"
+            baseline_text = (
+                f"{baseline_time:.6f} seconds"
+                if baseline_time is not None else "N/A"
+            )
+            speedup_text = f"{speedup:.2f}x" if speedup is not None else "N/A"
+            text_lines.append(
+                f"{stage.replace('_', ' ').title()}: "
+                f"optimized={dsa_text}, baseline={baseline_text}, speedup={speedup_text}"
+            )
+            if metrics.get("note"):
+                text_lines.append(f"  Note: {metrics['note']}")
+
+        text_lines.extend(["", "DETECTED ALERTS", "-" * 48])
+        if not report_alerts:
+            text_lines.append("No suspicious activity or attacks detected.")
+        else:
+            for index, alert in enumerate(report_alerts, start=1):
+                text_lines.extend([
+                    f"Alert #{index}: {alert['type'].replace('_', ' ').title()}",
+                    f"  Date/time (UTC): {alert['timestamp_utc']}",
+                    f"  Source IP: {alert['ip']}",
+                    f"  Details: {alert['detail']}",
+                    ""
+                ])
+
+        with open(text_filepath, "w", encoding="utf-8") as file:
+            file.write("\n".join(text_lines).rstrip() + "\n")
+
+        print(f"  JSON audit report saved to: {os.path.abspath(filepath)}")
+        print(f"  Text audit report saved to: {os.path.abspath(text_filepath)}")

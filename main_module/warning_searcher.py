@@ -56,7 +56,7 @@ class WarningSearcher:
     URL endpoints for SQLi, XSS, Path Traversal, and RCE payloads.
     """
 
-    def __init__(self, signature_file: str = "signatures.json"):
+    def __init__(self, signature_file: str = "storage/signatures.json"):
         self.trie = SignatureTrie()
         self.is_loaded = False
         self.error_message: Optional[str] = None

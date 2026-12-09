@@ -2,8 +2,8 @@
 
 The demo compares its merge-sort, binary-search, trie-search, and sliding-window
 pipeline with straightforward brute-force baselines. After the run, it writes
-`audit_report.json` with the audit metadata, benchmark timings, and detected
-alerts, including both Unix and readable UTC timestamps.
+JSON and human-readable audit reports with metadata, benchmark timings, and
+detected alerts, including readable UTC timestamps.
 
 ## Setup and run
 
@@ -29,6 +29,9 @@ python prerequisites/generate_signatures.py
 python main.py
 ```
 
-The program creates `sample_access.log` and writes the final results to
-`audit_report.json`. If either threat-feed file is missing, the audit stops
-with a warning; rerun the matching generator to recreate it.
+The generators create a project-level `storage/` directory when needed and
+write `bot_ips.json` and `signatures.json` there. The program reads those feeds,
+creates `sample_access.log`, and creates a `reports/` directory when needed.
+It writes dated `audit_report.json` and human-readable `audit_report.txt` files
+inside `reports/`. If either threat-feed file is missing, the audit stops with
+a warning; rerun the matching generator to recreate it.

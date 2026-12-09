@@ -1,6 +1,7 @@
 """Entrypoint for generating sample traffic and running the intrusion audit."""
 
 import time
+from pathlib import Path
 from log_generator import create_sample_log_file
 from interface import CLIInterface
 from benchmarker import Benchmarker
@@ -17,8 +18,8 @@ def main():
     # Initialize the interface, parser, and threat feeds used throughout the audit.
     ui = CLIInterface()
     parser = LogParser()
-    ip_checker = IPChecker(bot_ip_file="bot_ips.json")
-    warning_searcher = WarningSearcher(signature_file="signatures.json")
+    ip_checker = IPChecker(bot_ip_file="storage/bot_ips.json")
+    warning_searcher = WarningSearcher(signature_file="storage/signatures.json")
 
     ui.display_header(test_file)
 
@@ -39,6 +40,12 @@ def main():
             "Required threat feeds are unavailable. No log analysis or audit report was generated."
         )
         return
+
+    reports_dir = Path("reports")
+    if not reports_dir.exists():
+        reports_dir.mkdir()
+        print(f"Created reports directory: {reports_dir}")
+    json_report_path = reports_dir / "audit_report.json"
 
     # Generate synthetic input containing benign traffic and controlled attack examples.
     create_sample_log_file(
@@ -114,7 +121,7 @@ def main():
     total_duration = time.perf_counter() - pipeline_start
     ui.display_alerts_summary(detected_alerts, total_duration)
     ui.save_audit_report(
-        filepath="audit_report.json",
+        filepath=str(json_report_path),
         summary_data={
             "target_file": test_file,
             "total_raw_lines": len(raw_lines),

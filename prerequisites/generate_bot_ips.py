@@ -2,9 +2,11 @@
 
 import json
 import random
+from pathlib import Path
+from typing import Optional
 
 
-def build_bot_ip_list(output_file: str = "bot_ips.json", total_ips: int = 5000) -> int:
+def build_bot_ip_list(output_file: Optional[str] = None, total_ips: int = 5000) -> int:
     """
     Generates a threat intelligence feed of known malicious bot IPs
     for Stage 2 (IPChecker).
@@ -33,9 +35,15 @@ def build_bot_ip_list(output_file: str = "bot_ips.json", total_ips: int = 5000) 
         octet4 = random.randint(1, 254)
         known_bot_ips.add(f"{prefix}.{octet3}.{octet4}")
 
+    # Create the project-level storage directory for generated feed files.
+    storage_dir = Path(__file__).resolve().parent.parent / "storage"
+    storage_dir.mkdir(parents=True, exist_ok=True)
+    output_path = Path(output_file) if output_file else storage_dir / "bot_ips.json"
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
     # Sort the set for deterministic file output and include its actual item count.
     sorted_ips = sorted(known_bot_ips)
-    with open(output_file, "w", encoding="utf-8") as f:
+    with output_path.open("w", encoding="utf-8") as f:
         json.dump({"count": len(sorted_ips), "bot_ips": sorted_ips}, f, indent=2)
 
     return len(sorted_ips)
@@ -44,4 +52,4 @@ def build_bot_ip_list(output_file: str = "bot_ips.json", total_ips: int = 5000) 
 if __name__ == "__main__":
     # Allow this feed to be regenerated directly from the command line.
     count = build_bot_ip_list(total_ips=5000)
-    print(f"Generated {count} malicious bot IPs in bot_ips.json")
+    print(f"Generated {count} malicious bot IPs in storage/bot_ips.json")
