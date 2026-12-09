@@ -65,13 +65,50 @@ class IPChecker:
     """
 
     def __init__(self, bot_ip_file: str = "bot_ips.json"):
-        raw_ips = self._load_bot_ips(bot_ip_file)
-        self.ip_store = IPBinarySearchStore(raw_ips)
+        self.is_loaded = False
+        self.error_message: Optional[str] = None
+        self.raw_bot_ip_list = self._load_bot_ips(bot_ip_file)
+        self.ip_store = IPBinarySearchStore(self.raw_bot_ip_list)
 
     def _load_bot_ips(self, filepath: str) -> List[str]:
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        return data["bot_ips"]
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                self.error_message = (
+                    f"Threat feed '{filepath}' is missing a valid 'bot_ips' list. "
+                    "Run generate_bot_ips.py to recreate it."
+                )
+                return []
+            bot_ips = data["bot_ips"]
+            if not isinstance(bot_ips, list):
+                self.error_message = (
+                    f"Threat feed '{filepath}' is missing a valid 'bot_ips' list. "
+                    "Run generate_bot_ips.py to recreate it."
+                )
+                return []
+            if not bot_ips or not all(isinstance(ip, str) and ip for ip in bot_ips):
+                self.error_message = (
+                    f"Threat feed '{filepath}' is empty or contains invalid entries. "
+                    "Run generate_bot_ips.py to recreate it."
+                )
+                return []
+            self.is_loaded = True
+            return bot_ips
+        except (FileNotFoundError, json.JSONDecodeError, KeyError, OSError) as exc:
+            if isinstance(exc, FileNotFoundError):
+                reason = "was not found"
+            elif isinstance(exc, json.JSONDecodeError):
+                reason = "contains invalid JSON"
+            elif isinstance(exc, KeyError):
+                reason = "is missing the required 'bot_ips' field"
+            else:
+                reason = f"could not be read ({exc})"
+            self.error_message = (
+                f"Threat feed '{filepath}' {reason}. "
+                "Run generate_bot_ips.py to recreate it."
+            )
+            return []
 
     def check_entry(self, entry: LogEntry) -> Optional[Dict[str, Any]]:
         """Screens a single LogEntry's IP address in O(log M) time."""

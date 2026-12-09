@@ -1,4 +1,3 @@
-import json
 import time
 from typing import Any, Dict, List, Optional
 
@@ -18,19 +17,25 @@ class Benchmarker:
         parser: LogParser,
         ip_checker: IPChecker,
         warning_searcher: WarningSearcher,
-        rate_limiter: RateLimitFinder,
-        bot_ip_file: str = "bot_ips.json",
-        signature_file: str = "signatures.json"
+        rate_limiter: RateLimitFinder
     ):
         self.parser = parser
         self.ip_checker = ip_checker
         self.warning_searcher = warning_searcher
         self.rate_limiter = rate_limiter
+        self.raw_bot_ip_list = ip_checker.raw_bot_ip_list
+        self.signatures_list = warning_searcher.signatures_list
 
-        with open(bot_ip_file, "r", encoding="utf-8") as file:
-            self.raw_bot_ip_list = json.load(file)["bot_ips"]
-        with open(signature_file, "r", encoding="utf-8") as file:
-            self.signatures_list = json.load(file)["signatures"]
+    @staticmethod
+    def _unavailable_metrics(note: str, record_count: int) -> Dict[str, Any]:
+        return {
+            "dsa_time_seconds": None,
+            "baseline_time_seconds": None,
+            "speedup_factor": None,
+            "records_tested": record_count,
+            "available": False,
+            "note": note
+        }
 
     @staticmethod
     def _speedup(baseline_time: float, dsa_time: float) -> Optional[float]:
@@ -150,31 +155,45 @@ class Benchmarker:
 
         sorted_entries = self.parser.merge_sort_logs(parsed_entries)
 
-        started = time.perf_counter()
-        self.ip_checker.scan_logs(sorted_entries)
-        dsa_time = time.perf_counter() - started
-        started = time.perf_counter()
-        self._baseline_bot_scan(sorted_entries)
-        baseline_time = time.perf_counter() - started
-        results["bot_ip_search"] = {
-            "dsa_time_seconds": dsa_time,
-            "baseline_time_seconds": baseline_time,
-            "speedup_factor": self._speedup(baseline_time, dsa_time),
-            "records_tested": entry_count
-        }
+        if self.ip_checker.is_loaded:
+            started = time.perf_counter()
+            self.ip_checker.scan_logs(sorted_entries)
+            dsa_time = time.perf_counter() - started
+            started = time.perf_counter()
+            self._baseline_bot_scan(sorted_entries)
+            baseline_time = time.perf_counter() - started
+            results["bot_ip_search"] = {
+                "dsa_time_seconds": dsa_time,
+                "baseline_time_seconds": baseline_time,
+                "speedup_factor": self._speedup(baseline_time, dsa_time),
+                "records_tested": entry_count,
+                "available": True
+            }
+        else:
+            results["bot_ip_search"] = self._unavailable_metrics(
+                self.ip_checker.error_message or "The bot IP feed was not loaded.",
+                entry_count
+            )
 
-        started = time.perf_counter()
-        self.warning_searcher.scan_logs(sorted_entries)
-        dsa_time = time.perf_counter() - started
-        started = time.perf_counter()
-        self._baseline_signature_scan(sorted_entries)
-        baseline_time = time.perf_counter() - started
-        results["signature_search"] = {
-            "dsa_time_seconds": dsa_time,
-            "baseline_time_seconds": baseline_time,
-            "speedup_factor": self._speedup(baseline_time, dsa_time),
-            "records_tested": entry_count
-        }
+        if self.warning_searcher.is_loaded:
+            started = time.perf_counter()
+            self.warning_searcher.scan_logs(sorted_entries)
+            dsa_time = time.perf_counter() - started
+            started = time.perf_counter()
+            self._baseline_signature_scan(sorted_entries)
+            baseline_time = time.perf_counter() - started
+            results["signature_search"] = {
+                "dsa_time_seconds": dsa_time,
+                "baseline_time_seconds": baseline_time,
+                "speedup_factor": self._speedup(baseline_time, dsa_time),
+                "records_tested": entry_count,
+                "available": True
+            }
+        else:
+            results["signature_search"] = self._unavailable_metrics(
+                self.warning_searcher.error_message or "The signature feed was not loaded.",
+                entry_count
+            )
 
         benchmark_rate_limiter = RateLimitFinder(
             max_failures=self.rate_limiter.max_failures,

@@ -55,15 +55,55 @@ class WarningSearcher:
 
     def __init__(self, signature_file: str = "signatures.json"):
         self.trie = SignatureTrie()
+        self.is_loaded = False
+        self.error_message: Optional[str] = None
+        self.signatures_list: List[str] = []
         self.pattern_count = self._load_signatures(signature_file)
 
     def _load_signatures(self, filepath: str) -> int:
-        with open(filepath, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        signatures = data["signatures"]
-        for sig in signatures:
-            self.trie.insert(sig)
-        return len(signatures)
+        try:
+            with open(filepath, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                self.error_message = (
+                    f"Signature feed '{filepath}' is missing a valid 'signatures' list. "
+                    "Run generate_signatures.py to recreate it."
+                )
+                return 0
+            signatures = data["signatures"]
+            if not isinstance(signatures, list):
+                self.error_message = (
+                    f"Signature feed '{filepath}' is missing a valid 'signatures' list. "
+                    "Run generate_signatures.py to recreate it."
+                )
+                return 0
+            if not signatures or not all(
+                isinstance(signature, str) and signature for signature in signatures
+            ):
+                self.error_message = (
+                    f"Signature feed '{filepath}' is empty or contains invalid entries. "
+                    "Run generate_signatures.py to recreate it."
+                )
+                return 0
+            for signature in signatures:
+                self.trie.insert(signature)
+            self.signatures_list = signatures
+            self.is_loaded = True
+            return len(signatures)
+        except (FileNotFoundError, json.JSONDecodeError, KeyError, OSError) as exc:
+            if isinstance(exc, FileNotFoundError):
+                reason = "was not found"
+            elif isinstance(exc, json.JSONDecodeError):
+                reason = "contains invalid JSON"
+            elif isinstance(exc, KeyError):
+                reason = "is missing the required 'signatures' field"
+            else:
+                reason = f"could not be read ({exc})"
+            self.error_message = (
+                f"Signature feed '{filepath}' {reason}. "
+                "Run generate_signatures.py to recreate it."
+            )
+            return 0
 
     def check_entry(self, entry: LogEntry) -> Optional[Dict[str, Any]]:
         """

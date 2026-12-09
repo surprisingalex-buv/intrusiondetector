@@ -31,6 +31,16 @@ def main():
     )
 
     ui.display_header(test_file)
+    if not ip_checker.is_loaded:
+        ui.display_warning(
+            "Bot IP feed unavailable",
+            ip_checker.error_message or "The bot IP feed could not be loaded."
+        )
+    if not warning_searcher.is_loaded:
+        ui.display_warning(
+            "Signature feed unavailable",
+            warning_searcher.error_message or "The signature feed could not be loaded."
+        )
 
     pipeline_start = time.perf_counter()
 
@@ -74,7 +84,9 @@ def main():
         sig_count=len(signature_alerts),
         sig_time=sig_duration,
         brute_count=len(rate_limit_alerts),
-        brute_time=rate_limit_duration
+        brute_time=rate_limit_duration,
+        bot_ip_loaded=ip_checker.is_loaded,
+        signatures_loaded=warning_searcher.is_loaded
     )
 
     # 5. Compare optimized stages with straightforward baselines

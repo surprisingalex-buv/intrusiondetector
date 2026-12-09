@@ -33,6 +33,13 @@ class CLIInterface:
         print(f"  Audit Started      : {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
         print("=" * 72 + "\n")
 
+    def display_warning(self, title: str, message: str) -> None:
+        """Displays an easy-to-notice warning during a live audit."""
+        print("\n" + "!" * 72)
+        print(f"  WARNING: {title}")
+        print(f"  {message}")
+        print("!" * 72 + "\n")
+
     def display_stage1_report(
         self,
         total_raw: int,
@@ -62,13 +69,21 @@ class CLIInterface:
         sig_count: int,
         sig_time: float,
         brute_count: int,
-        brute_time: float
+        brute_time: float,
+        bot_ip_loaded: bool = True,
+        signatures_loaded: bool = True
     ) -> None:
         """Displays a beginner-friendly breakdown of what each security scan found."""
         print("STEP 2: RUNNING SECURITY THREAT SCANS")
         print("-" * 72)
-        print(f"  1. Known Bot & Malicious IP Check  : {bot_count:>3} threat(s) found  ({bot_time:.4f}s)")
-        print(f"  2. Cyberattack Signature Scan      : {sig_count:>3} threat(s) found  ({sig_time:.4f}s)")
+        if bot_ip_loaded:
+            print(f"  1. Known Bot & Malicious IP Check  : {bot_count:>3} threat(s) found  ({bot_time:.4f}s)")
+        else:
+            print("  1. Known Bot & Malicious IP Check  : [SKIPPED - File Missing]")
+        if signatures_loaded:
+            print(f"  2. Cyberattack Signature Scan      : {sig_count:>3} threat(s) found  ({sig_time:.4f}s)")
+        else:
+            print("  2. Cyberattack Signature Scan      : [SKIPPED - File Missing]")
         print(f"  3. Brute-Force Login Burst Check   : {brute_count:>3} threat(s) found  ({brute_time:.4f}s)")
         print()
 
@@ -121,12 +136,20 @@ class CLIInterface:
         }
         for key, label in stage_names.items():
             metrics = benchmark_results[key]
+            dsa_time = metrics["dsa_time_seconds"]
+            baseline_time = metrics["baseline_time_seconds"]
             speedup = metrics["speedup_factor"]
+            if dsa_time is None or baseline_time is None:
+                dsa_text = "N/A"
+                baseline_text = "N/A"
+            else:
+                dsa_text = f"{dsa_time:.4f}s"
+                baseline_text = f"{baseline_time:.4f}s"
             speedup_text = f"{speedup:.2f}x" if speedup is not None else "N/A"
             print(
                 f"  {label:<22} "
-                f"{metrics['dsa_time_seconds']:>11.4f}s "
-                f"{metrics['baseline_time_seconds']:>13.4f}s "
+                f"{dsa_text:>12} "
+                f"{baseline_text:>14} "
                 f"{speedup_text:>11}"
             )
             note = metrics.get("note")
