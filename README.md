@@ -31,7 +31,9 @@ python main.py
 
 The generators create a project-level `storage/` directory when needed and
 write `bot_ips.json` and `signatures.json` there. The program reads those feeds,
-creates `sample_access.log`, and creates a `reports/` directory when needed.
-It writes dated `audit_report.json` and human-readable `audit_report.txt` files
+creates `sample_access.log` in `storage/`, and creates a `reports/` directory
+when needed.
+Each run writes a new matching pair of UTC-timestamped
+`audit_report_YYYY-MM-DD_HH-MM-SS-microseconds_UTC.json` and `.txt` files
 inside `reports/`. If either threat-feed file is missing, the audit stops with
 a warning; rerun the matching generator to recreate it.

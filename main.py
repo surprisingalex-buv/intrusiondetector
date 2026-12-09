@@ -1,6 +1,7 @@
 """Entrypoint for generating sample traffic and running the intrusion audit."""
 
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from log_generator import create_sample_log_file
 from interface import CLIInterface
@@ -13,7 +14,8 @@ from main_module.rate_limiter import RateLimitFinder
 
 def main():
     """Run log parsing, threat scans, benchmarks, and final report generation."""
-    test_file = "sample_access.log"
+    test_file = str(Path("storage") / "sample_access.log")
+    run_timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H-%M-%S-%f_UTC")
 
     # Initialize the interface, parser, and threat feeds used throughout the audit.
     ui = CLIInterface()
@@ -45,7 +47,7 @@ def main():
     if not reports_dir.exists():
         reports_dir.mkdir()
         print(f"Created reports directory: {reports_dir}")
-    json_report_path = reports_dir / "audit_report.json"
+    json_report_path = reports_dir / f"audit_report_{run_timestamp}.json"
 
     # Generate synthetic input containing benign traffic and controlled attack examples.
     create_sample_log_file(
